@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MindMatrix – Brain Training Levels</title>
+<meta name="claude:search" content="MindMatrix is a brain training puzzle game with 100 levels. Each level has 8 timed puzzles covering numbers, patterns, logic, words and memory. Score at least 75 percent to unlock the next level. Tracks a brain rating and skill profile. Dark glassy premium look, similar to Lumosity or IQ test apps.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0a1f;--bg2:#1b1440;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--tx:#f3f0ff;--mu:#a9a3c9;--v:#7c5cff;--g:#f5c76b;--t:#3de0c5;--r:#ff6b8a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4f1ff;--bg2:#dcd3ff;--card:rgba(255,255,255,.75);--line:rgba(60,40,140,.16);--tx:#1c1540;--mu:#5d557f}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:Outfit,system-ui,sans-serif;color:var(--tx);background:radial-gradient(900px 600px at 15% -10%,var(--bg2),transparent 60%),radial-gradient(700px 500px at 100% 110%,rgba(124,92,255,.35),transparent 60%),var(--bg);min-height:100vh}
+#app{max-width:480px;margin:0 auto;padding:20px 18px 40px;min-height:100vh;display:flex;flex-direction:column}
+.screen{display:none;flex:1;flex-direction:column}.screen.on{display:flex}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+h1{font-family:Fraunces,serif;font-weight:800;font-size:44px;line-height:1.05;margin:0;text-align:center}
+h2{font-family:Fraunces,serif;font-weight:800;font-size:28px;margin:0}
+.mu{color:var(--mu)}
+.btn{font:600 17px Outfit,sans-serif;color:#1a1033;background:linear-gradient(135deg,var(--g),#ffdf9a);border:0;border-radius:16px;padding:16px 22px;width:100%;cursor:pointer;box-shadow:0 10px 30px rgba(245,199,107,.3);margin-top:10px}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--card);color:var(--tx);border:1px solid var(--line);box-shadow:none}
+button:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+.orb{width:140px;height:140px;margin:30px auto 22px;border-radius:50%;background:conic-gradient(from 0deg,var(--v),var(--t),var(--g),var(--v));display:grid;place-items:center;animation:spin 14s linear infinite;box-shadow:0 0 70px rgba(124,92,255,.5)}
+.orb i{width:116px;height:116px;border-radius:50%;background:var(--bg);display:grid;place-items:center;animation:spin 14s linear infinite reverse;font:800 50px Fraunces,serif;font-style:normal}
+@keyframes spin{to{transform:rotate(360deg)}}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.feat div{padding:14px 8px;text-align:center;font-size:13px}.feat b{display:block;font:800 24px Fraunces,serif;color:var(--g)}
+.hd{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.back{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:10px 14px;font:600 15px Outfit;cursor:pointer}
+.prof{padding:14px 16px;margin-bottom:14px}
+.cb{margin:8px 0}.cb .row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;flex:1}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--v),var(--t));transition:width .5s}
+.tier{margin:18px 0 8px;font:700 17px Fraunces,serif}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.lv{aspect-ratio:1;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:700 18px Outfit;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;gap:1px}
+.lv small{font-size:10px;color:var(--g);letter-spacing:1px;height:12px}
+.lv.cur{background:linear-gradient(135deg,var(--v),#a78bfa);color:#fff;border:0;box-shadow:0 6px 20px rgba(124,92,255,.5)}
+.lv.lock{opacity:.4;cursor:not-allowed}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.timer{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;border:3px solid var(--t)}
+.timer.low{border-color:var(--r);color:var(--r)}
+.cat{display:inline-block;padding:5px 12px;border-radius:20px;background:rgba(124,92,255,.25);font-size:13px;margin-bottom:12px}
+.q{padding:26px 18px;text-align:center;margin-bottom:16px}
+.q .p{font:800 32px Fraunces,serif;letter-spacing:.05em;margin:10px 0;word-spacing:.15em;overflow-wrap:anywhere}
+.q .s{font-size:17px;color:var(--mu)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{font:600 20px Outfit;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 6px;cursor:pointer;overflow-wrap:anywhere}
+.opt:active{transform:scale(.96)}
+.opt.ok{background:rgba(61,224,197,.28);border-color:var(--t)}.opt.no{background:rgba(255,107,138,.28);border-color:var(--r)}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.stars{font-size:46px;text-align:center;letter-spacing:6px;margin:10px 0;color:var(--g)}
+.tip{padding:16px;margin-top:14px;font-size:15px}
+.tiny{font-size:12px;color:var(--mu);text-align:center;margin-top:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<section class="screen on" id="home">
+  <div class="orb"><i>IQ</i></div>
+  <h1>MindMatrix</h1>
+  <p class="mu" style="text-align:center;font-size:18px;margin:12px 0 0">Train your brain through 100 levels. Score 75% to unlock the next.</p>
+  <div class="feat">
+    <div class="glass"><b>100</b>levels</div>
+    <div class="glass"><b>5</b>brain skills</div>
+    <div class="glass"><b id="hr">70</b>brain rating</div>
+  </div>
+  <div style="flex:1"></div>
+  <button class="btn" id="cont"></button>
+  <button class="btn ghost" id="maps">All levels</button>
+  <p class="tiny">For fun and brain training only. Not a clinical IQ test.</p>
+</section>
+
+<section class="screen" id="map">
+  <div class="hd"><button class="back" id="b1">Back</button><h2>Levels</h2></div>
+  <div class="glass prof" id="prof"></div>
+  <div id="tiers"></div>
+</section>
+
+<section class="screen" id="game">
+  <div class="top"><button class="back" id="b2">Quit</button><span id="qn" class="mu" style="min-width:90px">Level 1</span><div class="bar"><i id="prog" style="width:0"></i></div><div class="timer" id="tm">30</div></div>
+  <div><span class="cat" id="cat"></span></div>
+  <div class="glass q"><div class="s" id="qs"></div><div class="p" id="qp"></div></div>
+  <div class="opts" id="opts"></div>
+</section>
+
+<section class="screen" id="result">
+  <div style="flex:1"></div>
+  <h2 id="rt" style="text-align:center"></h2>
+  <div class="stars" id="stars"></div>
+  <p style="text-align:center;font-size:22px;margin:0" id="rs"></p>
+  <p class="mu" style="text-align:center;margin:6px 0 0" id="rn"></p>
+  <div class="glass tip" id="tip"></div>
+  <div style="flex:1"></div>
+  <button class="btn" id="next"></button>
+  <button class="btn ghost" id="retry">Replay level</button>
+  <button class="btn ghost" id="tomap">All levels</button>
+</section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[rnd(0,a.length-1)];
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=rnd(0,k);[a[k],a[j]]=[a[j],a[k]]}return a};
+const TIERS=["Warm-up","Spark","Focus","Flow","Edge","Surge","Prism","Apex","Zenith","Mastermind"];
+const PER=8,NEED=6;
+const TIPS={Numbers:"Numbers tip: write down the gap between each pair of numbers. If the gaps change, check the gaps of the gaps.",Pattern:"Pattern tip: find the repeating block first, then count where the sequence stops inside it.",Logic:"Logic tip: sketch a quick line or list. Seeing the order beats holding it in your head.",Words:"Words tip: name the group each item belongs to before comparing them.",Memory:"Memory tip: chunk digits into pairs or triples instead of memorising one by one."};
+
+let S={u:1,st:{},c:{}};
+try{const r=JSON.parse(localStorage.getItem('mm_lv')||'null');if(r&&r.u)S=r}catch(e){}
+const save=()=>{try{localStorage.setItem('mm_lv',JSON.stringify(S))}catch(e){}};
+
+/* ---------- puzzle generators ---------- */
+function mk(c,s,p,list,ans){const o=shuffle(list);return{c,s,p,o:o.map(String),a:o.indexOf(ans)}}
+function numOpts(ans,sp){const st=new Set([ans]);while(st.size<4){const v=ans+pick([-1,1])*rnd(1,sp);if(v>0)st.add(v)}return[...st]}
+function gNum(L){
+  const t=rnd(0,Math.min(4,Math.floor(L/10)+1));let s=[];
+  if(t===0){const a=rnd(1,20),d=rnd(2,4+Math.floor(L/10));for(let k=0;k<6;k++)s.push(a+d*k)}
+  else if(t===1){const a=rnd(1,4),r=rnd(2,3);for(let k=0;k<5;k++)s.push(a*r**k)}
+  else if(t===2){const a=rnd(5,20),x=rnd(2,6),y=rnd(1,x-1);s=[a];for(let k=0;k<5;k++)s.push(s[k]+(k%2?-y:x))}
+  else if(t===3){let v=rnd(1,10),d=rnd(1,3),inc=rnd(1,2);s=[v];for(let k=0;k<5;k++){v+=d;d+=inc;s.push(v)}}
+  else{s=[rnd(1,5),rnd(2,7)];for(let k=0;k<4;k++)s.push(s[k]+s[k+1])}
+  const ans=s.pop();return mk("Numbers","What comes next?",s.join(" · ")+" · ?",numOpts(ans,Math.max(3,Math.round(ans/6))),ans)}
+function gShape(L){
+  const sh=shuffle(["▲","■","●","◆","★","⬟","✚"]),k=Math.min(3+Math.floor(L/25),6),cy=sh.slice(0,k);
+  const n=k*2+rnd(1,k-1),sq=[];for(let i=0;i<n;i++)sq.push(cy[i%k]);
+  return mk("Pattern","Complete the pattern",sq.join(" ")+" ?",sh.slice(0,4).concat(k<4?[]:[]).slice(0,4),cy[n%k])}
+const BANK={Fruits:["Apple","Mango","Grape","Banana","Orange"],Animals:["Tiger","Horse","Whale","Eagle","Rabbit"],Vehicles:["Car","Train","Plane","Bus","Ship"],Tools:["Hammer","Saw","Drill","Wrench","Chisel"],Colours:["Red","Green","Blue","Pink","Brown"],Planets:["Mars","Venus","Saturn","Earth","Jupiter"]};
+function gOdd(){
+  const ks=shuffle(Object.keys(BANK)),A=shuffle(BANK[ks[0]]).slice(0,3),B=pick(BANK[ks[1]]);
+  return mk("Words","Which one does not belong?","?",A.concat(B),B)}
+const NM=["Asha","Ravi","Meera","Kiran","Zoya","Arjun","Dev","Nila"];
+function gOrder(L){
+  const n=Math.min(3+Math.floor(L/30),5),ns=shuffle(NM),ch=ns.slice(0,n),tall=Math.random()<.5;
+  const word=tall?"taller":"shorter";let st=[];
+  for(let i=0;i<n-1;i++)st.push(ch[i]+" is "+word+" than "+ch[i+1]);
+  const ans=ch[n-1],others=ch.slice(0,n-1);
+  const list=[ans].concat(shuffle(others).slice(0,3));while(list.length<4)list.push(ns[n+list.length-1]);
+  return mk("Logic",shuffle(st).join(". ")+". Who is "+(tall?"shortest":"tallest")+"?","?",list,ans)}
+function gMath(L){
+  const m=9+Math.floor(L/4);let a=rnd(2,m),b=rnd(2,9),c=rnd(2,9),e,ans;
+  if(L>35&&Math.random()<.5){const d=rnd(2,m);e=a+" + "+b+" × "+c+" − "+d;ans=a+b*c-d}
+  else{e=a+" + "+b+" × "+c;ans=a+b*c}
+  return mk("Logic","Solve it (× comes first)",e+" = ?",numOpts(ans,6),ans)}
+function gMem(L){
+  const n=Math.min(3+Math.floor(L/14),9);let d=[];for(let i=0;i<n;i++)d.push(rnd(0,9));
+  const st=new Set([d.join("")]);
+  while(st.size<4){const x=d.slice();if(Math.random()<.5){const i=rnd(0,n-2);[x[i],x[i+1]]=[x[i+1],x[i]]}else x[rnd(0,n-1)]=rnd(0,9);st.add(x.join(""))}
+  const q=mk("Memory","Memorise the digits",d.join(" "),[...st],d.join(""));q.mem=true;return q}
+function makeLevel(L){
+  const pool=[gNum,gNum,gShape,gOdd,gMath];if(L>=8)pool.push(gOrder);if(L>=3)pool.push(gMem,gMem);
+  const out=[];while(out.length<PER){const q=pick(pool)(L);if(q.a>=0&&!out.some(z=>z.p===q.p&&z.s===q.s))out.push(q)}
+  return out}
+
+/* ---------- screens ---------- */
+const rating=()=>Math.round(70+(S.u-1)*0.75);
+function home(){
+  $('hr').textContent=rating();
+  $('cont').textContent=S.u>100?"All levels cleared – replay":"Continue · Level "+Math.min(S.u,100);
+  show('home')}
+function profile(){
+  const ks=["Numbers","Pattern","Logic","Words","Memory"];
+  $('prof').innerHTML='<div class="row" style="display:flex;justify-content:space-between;margin-bottom:6px"><b>Brain rating '+rating()+'</b><span class="mu">Cleared '+Math.max(0,S.u-1)+'/100</span></div>'+ks.map(k=>{const c=S.c[k]||[0,0],p=c[1]?Math.round(c[0]/c[1]*100):0;return'<div class="cb"><div class="row"><span>'+k+'</span><span class="mu">'+(c[1]?p+"%":"not tried")+'</span></div><div class="bar"><i style="width:'+p+'%"></i></div></div>'}).join('')}
+function mapScr(){
+  profile();let h='';
+  for(let t=0;t<10;t++){
+    h+='<div class="tier">'+TIERS[t]+' · Levels '+(t*10+1)+'–'+(t*10+10)+'</div><div class="grid">';
+    for(let i=1;i<=10;i++){const L=t*10+i,lock=L>S.u,cur=L===S.u,s=S.st[L]||0;
+      h+='<button class="lv'+(lock?' lock':'')+(cur?' cur':'')+'" data-l="'+L+'" '+(lock?'disabled aria-label="Level '+L+' locked"':'')+'>'+(lock?'🔒':L)+'<small>'+(s?'★'.repeat(s):'')+'</small></button>'}
+    h+='</div>'}
+  $('tiers').innerHTML=h;show('map');
+  const c=document.querySelector('.lv.cur');if(c)setTimeout(()=>c.scrollIntoView({block:'center'}),50)}
+$('tiers').onclick=e=>{const b=e.target.closest('.lv');if(b&&!b.disabled)play(+b.dataset.l)};
+
+let LV,QS,qi,right,tick,memT,t,locked,TL,miss;
+function play(L){
+  LV=L;QS=makeLevel(L);qi=0;right=0;miss={};TL=Math.max(12,30-Math.floor(L/6));show('game');ask()}
+function stop(){clearInterval(tick);clearTimeout(memT)}
+function ask(){
+  locked=false;const q=QS[qi];
+  $('qn').textContent='Level '+LV+' · '+(qi+1)+'/'+PER;$('prog').style.width=(qi/PER*100)+'%';
+  $('cat').textContent=q.c;$('qs').textContent=q.s;$('qp').textContent=q.p;
+  const box=$('opts');box.innerHTML='';
+  q.o.forEach((x,k)=>{const b=document.createElement('button');b.className='opt';b.textContent=x;b.onclick=()=>choose(b,k===q.a);box.appendChild(b)});
+  stop();
+  if(q.mem){box.style.visibility='hidden';t=null;$('tm').textContent='👁';$('tm').classList.remove('low');
+    memT=setTimeout(()=>{$('qp').textContent='• • •';$('qs').textContent='Which sequence did you see?';box.style.visibility='visible';clock()},1000+q.p.length*180)}
+  else{box.style.visibility='visible';clock()}}
+function clock(){t=TL;paintT();tick=setInterval(()=>{t--;paintT();if(t<=0){stop();choose(null,false)}},1000)}
+function paintT(){$('tm').textContent=t;$('tm').classList.toggle('low',t<=8)}
+function choose(btn,ok){
+  if(locked)return;locked=true;stop();const q=QS[qi];
+  const c=S.c[q.c]||(S.c[q.c]=[0,0]);c[1]++;if(ok){c[0]++;right++}else miss[q.c]=(miss[q.c]||0)+1;
+  if(btn){btn.classList.add(ok?'ok':'no');if(!ok)btn.classList.add('shake')}
+  if(!ok)[...$('opts').children].forEach((b,k)=>{if(k===q.a)b.classList.add('ok')});
+  setTimeout(()=>{qi++;qi<PER?ask():end()},ok?600:1100)}
+function end(){
+  const pass=right>=NEED,pct=Math.round(right/PER*100),s=pct===100?3:pct>=88?2:pass?1:0;
+  if(pass){S.st[LV]=Math.max(S.st[LV]||0,s);if(LV===S.u)S.u=Math.min(101,S.u+1)}save();
+  $('rt').textContent=pass?"Level "+LV+" cleared":"Not quite yet";
+  $('stars').textContent=pass?"★".repeat(s)+"☆".repeat(3-s):"☆☆☆";
+  $('rs').textContent=right+"/"+PER+" correct · "+pct+"%";
+  $('rn').textContent=pass?"Brain rating now "+rating():"You need "+NEED+"/"+PER+" (75%) to unlock the next level.";
+  const w=Object.keys(miss).sort((a,b)=>miss[b]-miss[a])[0];
+  $('tip').textContent=w?TIPS[w]:"Perfect focus. Next levels add harder puzzles and less time.";
+  $('next').textContent=pass?(LV>=100?"You finished all 100 levels":"Next level"):"Try again";
+  $('next').onclick=()=>pass&&LV<100?play(LV+1):play(LV);
+  $('retry').style.display=pass?'block':'none';
+  show('result')}
+$('retry').onclick=()=>play(LV);$('tomap').onclick=mapScr;
+$('cont').onclick=()=>play(Math.min(S.u,100));$('maps').onclick=mapScr;$('b1').onclick=home;$('b2').onclick=()=>{stop();mapScr()};
+home();
+</script>
+</body>
+</html>
